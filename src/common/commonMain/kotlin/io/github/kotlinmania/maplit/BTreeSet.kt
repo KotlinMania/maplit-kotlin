@@ -1,5 +1,3 @@
-@file:OptIn(kotlin.experimental.ExperimentalObjCRefinement::class)
-
 package io.github.kotlinmania.maplit
 
 import io.github.kotlinmania.btree.BTreeSet
@@ -9,7 +7,7 @@ import io.github.kotlinmania.btree.BTreeSet
  *
  * ## Example
  *
- * ```
+ * ```kotlin
  * import io.github.kotlinmania.maplit.btreeset
  *
  * val set = btreeset("a", "b")
@@ -18,11 +16,53 @@ import io.github.kotlinmania.btree.BTreeSet
  * check("c" !in set)
  * ```
  */
-@kotlin.native.HiddenFromObjC
-fun <T> btreeset(vararg elements: T): BTreeSet<T> {
+public inline fun <reified T : Comparable<T>> btreeset(
+    vararg elements: T,
+): BTreeSet<T> {
     val set = BTreeSet<T>()
     for (element in elements) {
-        set.add(element)
+        set.insert(element)
     }
     return set
+}
+
+/**
+ * Create an ordered string set backed by [BTreeSet] element ordering.
+ */
+public fun btreesetOfStrings(elements: List<String>): Set<String> {
+    val tree = BTreeSet<String>()
+    for (element in elements) {
+        tree.insert(element)
+    }
+    val ordered = LinkedHashSet<String>(tree.size)
+    for (element in tree) {
+        ordered.add(element)
+    }
+    return ordered
+}
+
+/**
+ * Create an ordered int set backed by [BTreeSet] element ordering.
+ */
+public fun btreesetOfInts(elements: List<Int>): Set<Int> {
+    val tree = BTreeSet<Int>()
+    for (element in elements) {
+        tree.insert(element)
+    }
+    val ordered = LinkedHashSet<Int>(tree.size)
+    for (element in tree) {
+        ordered.add(element)
+    }
+    return ordered
+}
+
+/**
+ * Return the deduplicated, sorted string elements produced by [BTreeSet].
+ */
+public fun btreesetSortedStrings(elements: List<String>): List<String> {
+    val tree = BTreeSet<String>()
+    for (element in elements) {
+        tree.insert(element)
+    }
+    return tree.toList()
 }

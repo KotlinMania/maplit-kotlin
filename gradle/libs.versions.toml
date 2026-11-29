@@ -41,4 +41,9 @@ btree-kotlin = { module = "io.github.kotlinmania:btree-kotlin", version.ref = "b
 [bundles]
 maplit-kotlin-commonMain = [
   "rust-lang-kotlin",
+  "btree-kotlin",
+]
+maplit-kotlin-api = [
+  "rust-lang-kotlin",
+  "btree-kotlin",
 ]
